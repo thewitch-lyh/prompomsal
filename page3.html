@@ -1,0 +1,448 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Memories — The Red String</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono:wght@400;500&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue: #B7C9D6;
+  --blue-deep: #829BAF;
+  --red: #4e0000;
+  --red-soft: #793333;
+  --cream: #F4F0EC;
+  --ink: #263B4B;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 15% 15%, #e3ebef 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 80%, #dce6ec 0%, transparent 45%),
+    var(--blue);
+  color: var(--ink);
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .18;
+  z-index: 10;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
+}
+
+header {
+  padding: 28px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #4e000022;
+  position: relative;
+  z-index: 2;
+}
+
+.logo {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--red);
+}
+
+.page-number {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #526a7b;
+}
+
+.intro {
+  text-align: center;
+  padding: 75px 20px 30px;
+  position: relative;
+}
+
+.eyebrow {
+  font-family: 'DM Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 10px;
+  color: var(--red);
+}
+
+h1 {
+  font-size: clamp(55px, 9vw, 105px);
+  line-height: .95;
+  font-weight: 400;
+  margin: 22px 0 15px;
+  color: var(--red);
+}
+
+h1 em { font-weight: 400; }
+
+.subtitle {
+  font-size: 20px;
+  font-style: italic;
+  color: #526a7b;
+}
+
+.tiny-note {
+  position: absolute;
+  right: 13%;
+  top: 100px;
+  font-family: 'Caveat', cursive;
+  font-size: 23px;
+  color: var(--red);
+  transform: rotate(9deg);
+}
+
+.gallery {
+  width: min(1100px, 90%);
+  margin: 55px auto 100px;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 65px 25px;
+  align-items: center;
+}
+
+.polaroid {
+  background: #f8f6f0;
+  padding: 12px 12px 44px;
+  box-shadow: 0 12px 28px #243c4c26, 2px 3px 5px #243c4c16;
+  position: relative;
+  cursor: pointer;
+  transition: transform .35s ease, box-shadow .35s ease;
+  width: 100%;
+  border: 1px solid #ffffffaa;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.045) !important;
+  box-shadow: 0 22px 40px #243c4c38;
+  z-index: 5;
+}
+
+.photo {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  background: #c6d3d9;
+  overflow: hidden;
+  position: relative;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(.88);
+  transition: filter .3s ease;
+}
+
+.polaroid:hover img { filter: saturate(1.05); }
+
+.caption {
+  position: absolute;
+  bottom: 9px;
+  left: 13px;
+  right: 13px;
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: 23px;
+  color: #424c50;
+}
+
+.tape {
+  position: absolute;
+  width: 72px;
+  height: 19px;
+  background: #b7c9d6aa;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  z-index: 2;
+}
+
+.p1 { grid-column: 1 / span 6; transform: rotate(-4deg); }
+.p2 { grid-column: 8 / span 5; transform: rotate(3deg); margin-top: 65px; }
+.p3 { grid-column: 3 / span 6; transform: rotate(2deg); margin-top: 15px; }
+.p4 { grid-column: 8 / span 5; transform: rotate(-5deg); margin-top: 40px; }
+.p5 { grid-column: 1 / span 6; transform: rotate(4deg); margin-top: 15px; }
+.p6 { grid-column: 4 / span 7; transform: rotate(-2deg); margin-top: 30px; }
+
+.string {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+
+.string path {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+  opacity: .55;
+}
+
+.gallery-wrap { position: relative; }
+
+.closing {
+  text-align: center;
+  padding: 40px 20px 80px;
+}
+
+.closing p {
+  font-size: 29px;
+  font-style: italic;
+  color: var(--red);
+}
+
+.closing small {
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 2px;
+  font-size: 9px;
+  color: #526a7b;
+}
+
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 7%;
+  border-top: 1px solid #4e000022;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--red);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  border-bottom: 1px solid #4e000066;
+  padding-bottom: 7px;
+}
+
+.nav-link:hover { color: #8a3535; }
+
+/* PHOTO VIEWER */
+
+.viewer {
+  position: fixed;
+  inset: 0;
+  background: #152735ed;
+  z-index: 50;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+
+.viewer.active { display: flex; }
+
+.viewer-card {
+  width: min(850px, 95vw);
+  background: #f8f6f0;
+  padding: 18px 18px 30px;
+  text-align: center;
+  position: relative;
+  animation: appear .3s ease;
+}
+
+.viewer-card img {
+  width: 100%;
+  max-height: 65vh;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  background: #d4dfe3;
+  display: block;
+}
+
+.viewer-caption {
+  font-family: 'Caveat', cursive;
+  color: var(--red);
+  font-size: 30px;
+  margin: 12px 0 3px;
+}
+
+.viewer-close {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  color: white;
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media(max-width: 650px) {
+  .gallery {
+    width: 88%;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 50px 12px;
+  }
+
+  .p1 { grid-column: 1 / span 6; }
+  .p2 { grid-column: 2 / span 5; margin-top: 0; }
+  .p3 { grid-column: 1 / span 6; }
+  .p4 { grid-column: 2 / span 5; margin-top: 0; }
+  .p5 { grid-column: 1 / span 6; }
+  .p6 { grid-column: 1 / span 6; }
+
+  .tiny-note { display: none; }
+  h1 { font-size: 65px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">THE RED STRING</div>
+  <div class="page-number">THE MEMORIES</div>
+</header>
+
+<section class="intro">
+  <div class="eyebrow">A collection of little moments</div>
+  <h1>Moments <em>that stayed.</em></h1>
+  <div class="subtitle">Some things deserve to be kept somewhere.</div>
+  <div class="tiny-note">look at us ♡</div>
+</section>
+
+<div class="gallery-wrap">
+
+  <svg class="string" viewBox="0 0 1200 1700" preserveAspectRatio="none">
+    <path d="M80 80 C350 200 900 100 1050 330
+             S300 520 180 750
+             S900 900 1050 1120
+             S300 1350 450 1580"/>
+  </svg>
+
+  <main class="gallery">
+
+    <div class="polaroid p1"
+      onclick="openPhoto('images/memory1.jpg','GHUMTI HUI CHAIR KA FLEX!')">
+      <div class="tape"></div>
+      <div class="photo">
+        <img src="images/memory1.jpg" alt="Memory one">
+      </div>
+      <div class="caption">oh em ziiii</div>
+    </div>
+
+    <div class="polaroid p2"
+      onclick="openPhoto('images/memory2.jpg','A moment I wish I could pause.')">
+      <div class="tape"></div>
+      <div class="photo">
+        <img src="images/memory2.jpg" alt="Memory two">
+      </div>
+      <div class="caption">this little moment</div>
+    </div>
+
+    <div class="polaroid p3"
+      onclick="openPhoto('images/memory3.jpg','One of my favourite memories.')">
+      <div class="tape"></div>
+      <div class="photo">
+        <img src="images/memory3.jpg" alt="Memory three">
+      </div>
+      <div class="caption">remember this?</div>
+    </div>
+
+    <div class="polaroid p4"
+      onclick="openPhoto('images/memory4.jpg','i mean i ws so happy-')">
+      <div class="tape"></div>
+      <div class="photo">
+        <img src="images/memory4.jpg" alt="Memory four">
+      </div>
+      <div class="caption">y does bro cature me ts much!</div>
+    </div>
+
+    <div class="polaroid p5"
+      onclick="openPhoto('images/memory5.jpg','A photo worth keeping;).')">
+      <div class="tape"></div>
+      <div class="photo">
+        <img src="images/memory5.jpg" alt="Memory five">
+      </div>
+      <div class="caption">MR.WANNABECOOL</div>
+    </div>
+
+    <div class="polaroid p6"
+      onclick="openPhoto('images/memory6.jpg','Lwal cutie<3')">
+      <div class="tape"></div>
+      <div class="photo">
+        <img src="images/memory6.jpg" alt="Memory six">
+      </div>
+      <div class="caption">SAY BHOW nvmm meowwww</div>
+    </div>
+
+  </main>
+</div>
+
+<section class="closing">
+  <p>“I think I'll keep these forever.”</p>
+  <small>END OF THE MEMORY BOX </small>
+</section>
+
+<nav class="navigation">
+  <a class="nav-link" href="page2.html">← OUR STORY</a>
+  <a class="nav-link" href="page4.html">THE LETTER...</a>
+</nav>
+
+<!-- Full-size photo viewer -->
+
+<div class="viewer" id="viewer" onclick="closePhoto(event)">
+  <div class="viewer-card">
+    <button class="viewer-close" onclick="closePhoto(event)">×</button>
+    <img id="viewerImage" src="" alt="Selected memory">
+    <div class="viewer-caption" id="viewerCaption"></div>
+  </div>
+</div>
+
+<script>
+function openPhoto(src, caption) {
+  const viewer = document.getElementById('viewer');
+  document.getElementById('viewerImage').src = src;
+  document.getElementById('viewerCaption').textContent = caption;
+  viewer.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePhoto(event) {
+  if (
+    event.target.id === 'viewer' ||
+    event.target.classList.contains('viewer-close')
+  ) {
+    document.getElementById('viewer').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+}
+
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape') {
+    document.getElementById('viewer').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+});
+</script>
+
+</body>
+</html>

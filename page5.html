@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Red String Theory</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono:wght@400;500&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue: #B7C9D6;
+  --blue-deep: #829BAF;
+  --red: #4e0000;
+  --cream: #F4F0EC;
+  --ink: #263B4B;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, #e8eff2, transparent 55%),
+    radial-gradient(ellipse at 10% 55%, #dce7ed, transparent 50%),
+    var(--blue);
+  color: var(--ink);
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .14;
+  z-index: 10;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
+}
+
+header {
+  padding: 28px 7%;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #4e000022;
+  position: relative;
+  z-index: 2;
+}
+
+.logo, .page-number {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--red);
+}
+
+.page-number { color: #526a7b; }
+
+.hero {
+  min-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 80px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before, .hero::after {
+  content: "✦";
+  position: absolute;
+  color: #4e000088;
+  font-size: 22px;
+}
+
+.hero::before { top: 25%; left: 17%; }
+.hero::after { bottom: 22%; right: 19%; }
+
+.eyebrow {
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 4px;
+  font-size: 10px;
+  color: var(--red);
+}
+
+.hero h1 {
+  font-size: clamp(55px, 10vw, 115px);
+  line-height: .9;
+  font-weight: 400;
+  color: var(--red);
+  margin: 30px 0 20px;
+}
+
+.hero h1 em { font-weight: 400; }
+
+.hero p {
+  font-size: 22px;
+  font-style: italic;
+  color: #526a7b;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 35px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--red);
+  animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+  50% { transform: translateY(8px); }
+}
+
+/* CONTINUOUS THREAD */
+
+.story {
+  position: relative;
+  width: min(1050px, 90%);
+  margin: auto;
+  padding: 50px 0 120px;
+}
+
+.thread-line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100px;
+  height: 100%;
+  transform: translateX(-50%);
+  overflow: visible;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.thread-line path {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: .7;
+}
+
+.story-section {
+  min-height: 390px;
+  display: grid;
+  grid-template-columns: 1fr 100px 1fr;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.story-section:nth-child(even) .story-card {
+  grid-column: 3;
+}
+
+.story-section:nth-child(odd) .story-card {
+  grid-column: 1;
+}
+
+.story-card {
+  background: #f4f0ecb8;
+  border: 1px solid #ffffffaa;
+  padding: 35px;
+  box-shadow: 0 15px 35px #263b4b16;
+  position: relative;
+  backdrop-filter: blur(4px);
+}
+
+.story-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45px;
+  height: 3px;
+  background: var(--red);
+}
+
+.number {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--red);
+}
+
+.story-card h2 {
+  font-size: 39px;
+  font-weight: 400;
+  color: var(--red);
+  margin: 14px 0;
+}
+
+.story-card p {
+  font-size: 20px;
+  line-height: 1.65;
+  margin: 0;
+  color: #3d5260;
+}
+
+.story-card em { color: var(--red); }
+
+.node {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--red);
+  border: 4px solid var(--blue);
+  box-shadow: 0 0 0 1px var(--red);
+  z-index: 2;
+}
+
+.side-note {
+  font-family: 'Caveat', cursive;
+  color: var(--red);
+  font-size: 24px;
+  position: absolute;
+  z-index: 3;
+}
+
+.note-a {
+  top: 90px;
+  right: 0;
+  transform: rotate(7deg);
+}
+
+.note-b {
+  bottom: 110px;
+  left: 0;
+  transform: rotate(-6deg);
+}
+
+/* FINAL SECTION */
+
+.final {
+  min-height: 90vh;
+  padding: 100px 25px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.final .small {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--red);
+}
+
+.final h2 {
+  font-size: clamp(45px, 8vw, 90px);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--red);
+  max-width: 850px;
+  margin: 30px auto;
+}
+
+.final h2 em { font-weight: 400; }
+
+.final p {
+  font-size: 23px;
+  line-height: 1.6;
+  color: #526a7b;
+  max-width: 650px;
+}
+
+.final .handwritten {
+  font-family: 'Caveat', cursive;
+  font-size: 32px;
+  color: var(--red);
+  margin-top: 30px;
+}
+
+.cta {
+  display: inline-block;
+  margin-top: 35px;
+  background: var(--red);
+  color: var(--cream);
+  text-decoration: none;
+  padding: 18px 30px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+.cta:hover {
+  background: #793333;
+  transform: translateY(-4px);
+}
+
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  padding: 25px 7%;
+  border-top: 1px solid #4e000022;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--red);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  border-bottom: 1px solid #4e000066;
+  padding-bottom: 7px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width: 700px) {
+  .story { width: 88%; }
+  .thread-line { left: 12px; width: 30px; }
+  .story-section {
+    display: block;
+    min-height: auto;
+    padding: 30px 0 45px 35px;
+  }
+  .node {
+    position: absolute;
+    left: 4px;
+    top: 50px;
+  }
+  .story-card { padding: 27px; }
+  .story-card h2 { font-size: 32px; }
+  .story-card p { font-size: 18px; }
+  .note-a, .note-b { display: none; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">THE RED STRING</div>
+  <div class="page-number"> THE THEORY</div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">AN OLD BELIEF · SOMETHING I BELIVE</div>
+  <h1>The Red<br><em>String Theory.</em></h1>
+  <p>What's meant for you will find it's way back.</p>
+  <div class="scroll-hint">SCROLL TO FOLLOW THE THREAD</div>
+</section>
+
+<main class="story">
+
+  <svg class="thread-line" viewBox="0 0 100 1700" preserveAspectRatio="none">
+    <path d="M50 0
+      C-10 150 110 220 50 340
+      S-5 500 50 650
+      S110 800 50 950
+      S-10 1100 50 1250
+      S110 1450 50 1700"/>
+  </svg>
+
+  <div class="side-note note-a">a little fate, perhaps?</div>
+  <div class="side-note note-b">not just a coincidence ♡</div>
+
+  <section class="story-section">
+    <div class="story-card reveal">
+      <div class="number">01 — THE BELIEF</div>
+      <h2>An invisible thread.</h2>
+      <p>
+        Its an old East Asian belief about an invisible red thread
+        that connects people who are destined to meet.
+        It may stretch, twist, or tangle, but it never breaks.
+Might sound bleh,boring funny or joke.. but for me..it works..
+      </p>
+    </div>
+    <div class="node"></div>
+  </section>
+
+  <section class="story-section">
+    <div class="node"></div>
+    <div class="story-card reveal">
+      <div class="number">02 — THE DISTANCE</div>
+      <h2>Time doesn't erase it.</h2>
+      <p>
+        The people connected by this thread might be separated
+        by distance, time, or circumstances.
+        They might not even realise the connection exists.<br>
+        <em>But they will find the way back.. eventually.</em>
+      </p>
+    </div>
+  </section>
+
+  <section class="story-section">
+    <div class="story-card reveal">
+      <div class="number">03 — THE CROSSING</div>
+      <h2>Until paths meet.</h2>
+      <p>
+        Sometimes, two people keep crossing paths.
+        What begins as an ordinary meeting can slowly become
+        something neither person expected.
+      </p>
+    </div>
+    <div class="node"></div>
+  </section>
+
+  <section class="story-section">
+    <div class="node"></div>
+    <div class="story-card reveal">
+      <div class="number">04 — THE CONNECTION</div>
+      <h2>And suddenly, it makes sense.</h2>
+      <p>
+        All those little moments begin to feel connected.
+        The conversations, the laughter, the years,
+        the things that once seemed insignificance.
+      </p>
+    </div>
+  </section>
+
+  <section class="story-section">
+    <div class="story-card reveal">
+      <div class="number">05 — OUR VERSION</div>
+      <h2>And then there's us.</h2>
+      <p>
+        I don't know if the universe really ties invisible
+        strings around people. But I do know that our story
+        has a lot of little moments I wouldn't trade away.
+And I highlyyyy belive in.. If its meant for you it will find its way back to you..
+      </p>
+    </div>
+    <div class="node"></div>
+  </section>
+
+</main>
+
+<section class="final">
+  <div class="small">A THOUGHT TO KEEP</div>
+
+  <h2>
+    Maybe the thread was never meant to lead us somewhere.Maybe it was meant to bring us here.
+    <em>TOGETHER</em>
+  </h2>
+
+  <p>
+    Whatever the universe had planned, I'm glad our paths
+    crossed. And if I get to choose what happens next,
+    Id choose another chapter with you.
+  </p>
+
+  <div class="handwritten">There's just one thing left to ask... ♡</div>
+
+  <a href="page6.html" class="cta">NEXT </a>
+</section>
+
+<nav class="navigation">
+  <a href="page4.html" class="nav-link">← THE LETTER</a>
+  <a href="page6.html" class="nav-link">THE QUESTION →</a>
+</nav>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(element => {
+  observer.observe(element);
+});
+</script>
+
+</body>
+</html>

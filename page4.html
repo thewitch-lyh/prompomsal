@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For You </title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono:wght@400;500&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue: #B7C9D6;
+  --blue-deep: #829BAF;
+  --red: #4e0000;
+  --cream: #F4F0EC;
+  --ink: #263B4B;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 15% 15%, #e4edf1, transparent 50%),
+    radial-gradient(ellipse at 85% 85%, #dce7ed, transparent 50%),
+    var(--blue);
+  color: var(--ink);
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .16;
+  z-index: 10;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
+}
+
+header {
+  padding: 28px 7%;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #4e000022;
+  position: relative;
+  z-index: 2;
+}
+
+.logo, .page-number {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--red);
+}
+
+.page-number { color: #526a7b; }
+
+.intro {
+  text-align: center;
+  padding: 65px 20px 25px;
+}
+
+.eyebrow {
+  font-family: 'DM Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 10px;
+  color: var(--red);
+}
+
+h1 {
+  font-size: clamp(55px, 8vw, 95px);
+  line-height: 1;
+  font-weight: 400;
+  color: var(--red);
+  margin: 20px 0 10px;
+}
+
+h1 em { font-weight: 400; }
+
+.subtitle {
+  font-size: 19px;
+  font-style: italic;
+  color: #526a7b;
+}
+
+.letter-stage {
+  position: relative;
+  width: min(900px, 90%);
+  margin: 60px auto 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 0;
+}
+
+.thread {
+  position: absolute;
+  inset: -40px -10%;
+  width: 120%;
+  height: 115%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.thread path {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2;
+  opacity: .55;
+}
+
+.letter {
+  position: relative;
+  z-index: 1;
+  width: min(690px, 100%);
+  background:
+    repeating-linear-gradient(
+      transparent 0px,
+      transparent 37px,
+      #829BAF22 38px
+    ),
+    #f6f2e9;
+  padding: 65px clamp(25px, 7vw, 75px) 55px;
+  box-shadow: 0 22px 55px #263b4b35;
+  transform: rotate(-1deg);
+  border: 1px solid #ffffffaa;
+}
+
+.letter::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #4e000022;
+  pointer-events: none;
+}
+
+.letter-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #82909a;
+  position: relative;
+}
+
+.date { color: var(--red); }
+
+.salutation {
+  font-size: 35px;
+  font-style: italic;
+  color: var(--red);
+  margin-bottom: 22px;
+}
+
+.letter-body {
+  font-size: 22px;
+  line-height: 1.85;
+  color: #344653;
+  position: relative;
+}
+
+.letter-body p {
+  margin: 0 0 20px;
+}
+
+.letter-body em {
+  color: var(--red);
+}
+
+.signature {
+  font-family: 'Caveat', cursive;
+  font-size: 35px;
+  color: var(--red);
+  text-align: right;
+  margin-top: 35px;
+  transform: rotate(-3deg);
+}
+
+.seal {
+  position: absolute;
+  bottom: -33px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #8b3535, var(--red) 70%);
+  box-shadow: 0 5px 12px #4e000044;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #e9d5c7;
+  font-size: 27px;
+  border: 2px solid #7b3434;
+}
+
+.margin-note {
+  position: absolute;
+  font-family: 'Caveat', cursive;
+  font-size: 24px;
+  color: var(--red);
+  z-index: 2;
+}
+
+.note-one {
+  top: 90px;
+  right: -30px;
+  transform: rotate(8deg);
+}
+
+.note-two {
+  bottom: 100px;
+  left: -40px;
+  transform: rotate(-9deg);
+}
+
+.next-note {
+  text-align: center;
+  padding: 15px 20px 85px;
+}
+
+.next-note p {
+  font-size: 26px;
+  font-style: italic;
+  color: var(--red);
+  margin-bottom: 25px;
+}
+
+.next-button {
+  display: inline-block;
+  text-decoration: none;
+  color: var(--cream);
+  background: var(--red);
+  padding: 16px 27px;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 2px;
+  font-size: 10px;
+  transition: .3s;
+}
+
+.next-button:hover {
+  background: #793333;
+  transform: translateY(-3px);
+}
+
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  padding: 25px 7%;
+  border-top: 1px solid #4e000022;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--red);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  border-bottom: 1px solid #4e000066;
+  padding-bottom: 7px;
+}
+
+@media(max-width: 650px) {
+  .letter-stage { width: 88%; }
+  .letter { padding: 45px 28px 45px; }
+  .letter-body { font-size: 19px; }
+  .note-one, .note-two { display: none; }
+  .letter-top { font-size: 8px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">THE RED STRING</div>
+  <div class="page-number">THE LETTER</div>
+</header>
+
+<section class="intro">
+  <div class="eyebrow">Something I wanted you to know</div>
+  <h1>A letter?.. prolly. </h1>
+  <div class="subtitle">Some words are better kept on paper.</div>
+</section>
+
+<section class="letter-stage">
+
+  <svg class="thread" viewBox="0 0 1000 900" preserveAspectRatio="none">
+    <path d="M-20 170 C170 20 280 280 430 130
+             S750 50 1020 230
+             S780 600 980 790"/>
+  </svg>
+
+  <div class="margin-note note-one">read slowly ♡</div>
+  <div class="margin-note note-two">just for you.</div>
+
+  <article class="letter">
+
+    <div class="letter-top">
+      <span>PRIVATE CORRESPONDENCE</span>
+      <span class="date">13 DECEMBER</span>
+    </div>
+
+    <div class="salutation">Swaroop Wekhande,</div>
+
+    <div class="letter-body">
+
+      <p>
+        I don't really know where to begin.
+        There are so many things I could say, and somehow
+        putting them into words feels harder than I expected.
+(Lol not me trynna use proper english 😭🥀💔)
+      </p>
+
+      <p>
+        But if there's one thing I want you to know,
+        it's that <em>you have always been a very special part
+        of my story.</em>
+      </p>
+
+      <p>
+       I know I made mistakes in past so did you.. and I m sorry about that
+it's like, that time i was so overwhelemed with life letting you go felt the right thing to do...
+     I can't tell you how much I regretted it every night.. every day.. every hour of the day..
+But I actully needed some time for me.
+And I think I actully had enough of that- </p>
+
+      <p>
+        It wasnt perfect.
+IT WASN'T MEANT TO BE.
+And maybe that's what makes this so special.
+        Not that everything was even good to start with, but that somehow,
+        through all the chapters, it hink we made it.
+      </p>
+
+      <p>
+        I made all of this because I wanted you to see
+        just how much this story means to me.
+(ts so formal feels like a office letter)
+      </p>
+
+    </div>
+
+    <div class="signature">
+      Always,<br>
+      Yours!
+    </div>
+
+    <div class="seal">✦</div>
+
+  </article>
+</section>
+
+<section class="next-note">
+  <p>But there's something I haven't told you yet...</p>
+  <a class="next-button" href="page5.html">THE THEORY BEHIND IT </a>
+</section>
+
+<nav class="navigation">
+  <a class="nav-link" href="page3.html">← THE MEMORIES</a>
+  <a class="nav-link" href="page5.html">RED STRING THEORY →</a>
+</nav>
+
+</body>
+</html>

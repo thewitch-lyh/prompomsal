@@ -1,0 +1,385 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Red String — Chapter I</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --blue: #B7C9D6;
+    --blue-dark: #829BAF;
+    --red: #4e0000;
+    --red-soft: #9B1B30;
+    --paper: #F4F0EC;
+    --ink: #263B4B;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--blue);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+}
+
+.texture {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    opacity: .12;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+}
+
+/* HEADER */
+
+header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 28px 5%;
+    display: flex;
+    justify-content: space-between;
+    z-index: 5;
+}
+
+.logo, .chapter {
+    font: 10px 'DM Mono', monospace;
+    letter-spacing: 2px;
+    color: var(--red);
+}
+
+/* DECORATIVE THREAD */
+
+.thread {
+    position: absolute;
+    top: 0;
+    right: 8%;
+    width: 150px;
+    height: 100%;
+    pointer-events: none;
+    opacity: .8;
+}
+
+.thread svg {
+    width: 100%;
+    height: 100%;
+}
+
+.thread path {
+    fill: none;
+    stroke: var(--red);
+    stroke-width: 1.5;
+    stroke-dasharray: 9 5;
+}
+
+/* PAGE */
+
+main {
+    width: min(1150px, 88%);
+    margin: auto;
+    padding: 150px 0 120px;
+}
+
+.heading {
+    position: relative;
+    margin-bottom: 65px;
+}
+
+.eyebrow {
+    font: 10px 'DM Mono', monospace;
+    letter-spacing: 4px;
+    color: var(--red);
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(65px, 9vw, 112px);
+    line-height: .88;
+    font-weight: 300;
+    letter-spacing: -3px;
+    margin-top: 25px;
+}
+
+h1 em {
+    color: var(--red);
+    font-weight: 300;
+}
+
+.intro {
+    max-width: 460px;
+    font-size: 21px;
+    line-height: 1.5;
+    color: #506779;
+    margin-top: 25px;
+}
+
+/* CONTENT GRID */
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 70px;
+    align-items: center;
+}
+
+/* ARCHIVE CARD */
+
+.archive {
+    background: var(--paper);
+    padding: 50px;
+    position: relative;
+    transform: rotate(-1deg);
+    box-shadow: 12px 15px 35px #273d4d20;
+}
+
+.archive::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 25px;
+    width: 65px;
+    height: 17px;
+    background: #9B1B3040;
+}
+
+.archive-label {
+    font: 9px 'DM Mono', monospace;
+    letter-spacing: 3px;
+    color: var(--red);
+    margin-bottom: 25px;
+}
+
+.archive h2 {
+    font-size: 44px;
+    font-weight: 400;
+    line-height: 1;
+    margin-bottom: 20px;
+}
+
+.archive p {
+    font-size: 23px;
+    line-height: 1.55;
+}
+
+.signature {
+    font-style: italic;
+    color: var(--red);
+    margin-top: 30px;
+}
+
+/* SIDE DETAILS */
+
+.side {
+    position: relative;
+}
+
+.number {
+    font: 65px 'Cormorant Garamond', serif;
+    color: #ffffff90;
+    line-height: 1;
+}
+
+.side h2 {
+    font-size: 40px;
+    font-weight: 400;
+    margin: 10px 0;
+}
+
+.side p {
+    font-size: 20px;
+    line-height: 1.5;
+    color: #506779;
+    max-width: 330px;
+}
+
+.red-line {
+    height: 1px;
+    width: 90px;
+    background: var(--red);
+    margin: 25px 0;
+}
+
+/* FOOTER NAVIGATION */
+
+.navigation {
+    margin-top: 100px;
+    border-top: 1px solid #ffffff90;
+    padding-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navigation a {
+    text-decoration: none;
+    color: var(--red);
+    font: 10px 'DM Mono', monospace;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.navigation a:hover {
+    letter-spacing: 4px;
+}
+
+.next {
+    background: var(--red);
+    color: var(--paper) !important;
+    padding: 17px 25px;
+}
+
+.next:hover {
+    background: transparent;
+    color: var(--red) !important;
+    outline: 1px solid var(--red);
+}
+
+/* SMALL NOTE */
+
+.corner-note {
+    position: absolute;
+    right: 0;
+    top: -15px;
+    transform: rotate(8deg);
+    color: var(--red);
+    font: italic 17px 'Cormorant Garamond';
+}
+
+@media(max-width: 750px) {
+    main {
+        padding-top: 125px;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .archive {
+        padding: 35px;
+    }
+
+    .thread {
+        right: -30px;
+    }
+
+    .navigation {
+        margin-top: 65px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="texture"></div>
+
+<header>
+    <div class="logo">THE RED STRING</div>
+    <div class="chapter">CHAPTER 01</div>
+</header>
+
+<div class="thread">
+    <svg viewBox="0 0 150 900" preserveAspectRatio="none">
+        <path d="M100 -50 C-20 150 180 280 65 430 S130 700 20 950"/>
+    </svg>
+</div>
+
+<main>
+
+    <section class="heading">
+        <div class="eyebrow">01- storyline..?</div>
+
+        <h1>
+            A little<br>
+            <em>coincidence.</em>
+        </h1>
+
+        <p class="intro">
+            Out of all the peopleit could be..<br>
+ all the places it could be..<br>
+            and all the possible timelines..<br>
+            somehow<br>
+Its you..<3
+        </p>
+
+        <div class="corner-note">perhaps not so accidental.</div>
+    </section>
+
+    <section class="content-grid">
+
+        <article class="archive">
+            <div class="archive-label">
+                A NOTE FROM THE OTHER SIDE OF THE THREAD
+            </div>
+
+            <h2>Soi..</h2>
+
+            <p>
+                I have always found the idea of an invisible
+                thread rather beautiful...<br>
+<br>
+                The thought that two people can be connected
+                by something neither of them can quite see...<br>
+<br>
+                Different days, different places, different
+                versions of ourselves and yet somehow
+                a little thread remains..<br>
+<br>
+Thats the red string...
+(What its exactly you'll see in some time dw!)<br>
+            </p>
+
+            <p class="signature">
+                Maybe that's what this is about.THE RED STRING THEORY.
+            </p>
+        </article>
+
+        <aside class="side">
+            <div class="number">01.</div>
+
+            <h2>Not every story<br>begins loudly.</h2>
+
+            <div class="red-line"></div>
+
+            <p>
+                Some begin with a conversation...<br>
+                Some with a familiar name..<br>
+Some with someone you know..<br>
+                Some with a person who slowly becomes
+                part of your favourite little things.<br></p>
+            <br>
+
+            <p style="font-style:italic; color:var(--red)">
+                And some deserve their own universe. So ours here..
+            </p>
+        </aside>
+
+    </section>
+
+    <nav class="navigation">
+        <a href="index.html">← THE OPENING</a>
+
+        <span class="eyebrow">END OF CHAPTER</span>
+
+        <a class="next" href="page3.html">
+            FOLLOW THE THREAD...
+        </a>
+    </nav>
+
+</main>
+
+</body>
+</html>

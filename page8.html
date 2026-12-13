@@ -1,0 +1,445 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Red String</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&family=Caveat:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --red: #4e0000;
+  --blue: #C2DAE8;
+  --paper: #F5F0E9;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--red);
+  color: var(--paper);
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+  z-index: 10;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 55px 7vw 70px;
+  position: relative;
+}
+
+.topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--blue);
+  text-transform: uppercase;
+}
+
+.hero {
+  text-align: center;
+  padding: 100px 15px 65px;
+}
+
+.eyebrow {
+  color: var(--blue);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-size: clamp(65px, 12vw, 145px);
+  font-weight: 300;
+  line-height: .85;
+  letter-spacing: -5px;
+}
+
+h1 em {
+  color: var(--blue);
+  font-weight: 400;
+}
+
+.subtitle {
+  font-size: 21px;
+  font-style: italic;
+  margin-top: 35px;
+  color: #e8d9d1;
+}
+
+.film-section {
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.film-label {
+  display: flex;
+  justify-content: space-between;
+  color: var(--blue);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+}
+
+.video-wrap {
+  position: relative;
+  background: #120000;
+  border: 1px solid rgba(194,218,232,.55);
+  padding: 9px;
+  box-shadow: 0 25px 80px rgba(0,0,0,.35);
+}
+
+video {
+  display: block;
+  width: 100%;
+  max-height: 75vh;
+  background: #100000;
+  object-fit: contain;
+}
+
+.film-caption {
+  text-align: center;
+  color: var(--blue);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 17px;
+}
+
+.dedication {
+  max-width: 650px;
+  margin: 115px auto;
+  text-align: center;
+}
+
+.dedication .handwritten {
+  font-family: 'Caveat', cursive;
+  color: var(--blue);
+  font-size: 30px;
+  margin-bottom: 25px;
+}
+
+.dedication p {
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.55;
+  font-weight: 300;
+}
+
+.final-card {
+  max-width: 750px;
+  margin: 0 auto 100px;
+  padding: 65px 25px;
+  background: var(--paper);
+  color: var(--red);
+  text-align: center;
+  position: relative;
+  transform: rotate(-1deg);
+  box-shadow: 15px 20px 0 rgba(0,0,0,.15);
+}
+
+.final-card .small {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+.final-card h2 {
+  font-size: clamp(45px, 8vw, 85px);
+  line-height: .95;
+  font-weight: 400;
+}
+
+.final-card h2 em {
+  color: #8baec1;
+}
+
+.final-card p {
+  font-family: 'Caveat', cursive;
+  font-size: 25px;
+  margin-top: 30px;
+}
+
+.bottom-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(194,218,232,.4);
+  padding-top: 25px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.bottom-nav a {
+  color: var(--blue);
+  text-decoration: none;
+  transition: .3s;
+}
+
+.bottom-nav a:hover {
+  color: white;
+  letter-spacing: 3px;
+}
+
+/* Film opening overlay */
+.film-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: var(--red);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+.film-intro::before,
+.film-intro::after {
+  content: "✦";
+  position: absolute;
+  color: var(--blue);
+  font-size: 24px;
+  opacity: .8;
+}
+
+.film-intro::before {
+  top: 15%;
+  left: 18%;
+}
+
+.film-intro::after {
+  bottom: 17%;
+  right: 19%;
+}
+
+.intro-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--blue);
+  margin-bottom: 30px;
+}
+
+.intro-title {
+  font-size: clamp(55px, 11vw, 110px);
+  font-weight: 300;
+  line-height: .9;
+}
+
+.intro-title em {
+  color: var(--blue);
+}
+
+.begin-button {
+  margin-top: 55px;
+  background: transparent;
+  border: 1px solid var(--blue);
+  color: var(--paper);
+  padding: 18px 30px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: .35s;
+}
+
+.begin-button:hover {
+  background: var(--blue);
+  color: var(--red);
+  transform: translateY(-3px);
+}
+
+.intro-note {
+  font-family: 'Caveat', cursive;
+  font-size: 22px;
+  color: var(--blue);
+  margin-top: 25px;
+}
+
+.film-intro.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.play-error {
+  display: none;
+  color: var(--blue);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  margin-top: 18px;
+}
+
+@media(max-width: 600px) {
+  .page {
+    padding: 30px 6vw 45px;
+  }
+
+  .hero {
+    padding: 90px 5px 55px;
+  }
+
+  h1 {
+    letter-spacing: -3px;
+  }
+
+  .dedication {
+    margin: 85px auto;
+  }
+
+  .bottom-nav {
+    gap: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- CINEMATIC OPENING -->
+<div class="film-intro" id="filmIntro">
+  <div class="intro-eyebrow">THE RED STRING · A LITTLE AFTERSTORY</div>
+
+  <div class="intro-title">
+    Just <em>you.</em>
+  </div>
+
+  <button class="begin-button" id="beginFilm">
+    PRESS TO BEGIN THE FILM ✦
+  </button>
+
+  <div class="intro-note">some moments deserve the big screen.</div>
+
+  <div class="play-error" id="playError">
+    Couldn't start the film. Please tap once more.
+  </div>
+</div>
+
+<main class="page">
+
+  <div class="topline">
+    <span>THE RED STRING</span>
+    <span></span>
+  </div>
+
+  <section class="hero">
+    <div class="eyebrow">AND NOW, A LITTLE SOMETHING FOR YOU</div>
+
+    <h1>Just <em>you.</em></h1>
+
+    <div class="subtitle">
+      Because some things are better shown than explained.
+    </div>
+  </section>
+
+  <section class="film-section">
+
+    <div class="film-label">
+      <span>THE FILM</span>
+      <span>01 — 01</span>
+    </div>
+
+    <div class="video-wrap">
+      <video
+        id="ourFilm"
+        controls
+        playsinline
+        preload="metadata"
+      >
+        <source src="videos/our-video.mp4" type="video/mp4">
+        Your browser does not support this video.
+      </video>
+    </div>
+
+    <div class="film-caption">
+      MADE OF MEMORIES · KEPT WITH LOVE
+    </div>
+
+  </section>
+
+  <section class="dedication">
+    <div class="handwritten">a little note, before you go...</div>
+
+    <p>
+      I don't think every story needs to be perfect.
+      I think it just needs moments worth remembering,
+      people worth choosing, and a little bit of magic
+      along the way.
+    </p>
+  </section>
+
+  <section class="final-card">
+    <div class="small">ONE LAST THING</div>
+
+    <h2>But not<br>our <em>story.</em></h2>
+
+    <p>Here's to whatever comes next. ♡</p>
+  </section>
+
+  <div class="bottom-nav">
+    <a href="page7.html">← BACK TO THE DATE</a>
+    <span>WITH LOVE, SWASTIKA</span>
+  </div>
+
+</main>
+
+<script>
+const intro = document.getElementById("filmIntro");
+const button = document.getElementById("beginFilm");
+const video = document.getElementById("ourFilm");
+const errorMessage = document.getElementById("playError");
+
+button.addEventListener("click", async () => {
+  button.textContent = "STARTING THE FILM...";
+  button.disabled = true;
+
+  video.muted = false;
+  video.volume = 1;
+
+  try {
+    await video.play();
+
+    intro.classList.add("hidden");
+
+    setTimeout(() => {
+      intro.style.display = "none";
+    }, 1100);
+
+  } catch (error) {
+    button.textContent = "TRY AGAIN ✦";
+    button.disabled = false;
+    errorMessage.style.display = "block";
+  }
+});
+</script>
+
+</body>
+</html>

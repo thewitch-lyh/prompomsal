@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Next Adventure — The Red String</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono:wght@400;500&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue: #B7C9D6;
+  --blue-dark: #829BAF;
+  --red: #4e0000;
+  --cream: #F4F0EC;
+  --ink: #263B4B;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 15%, #526b83 0%, transparent 48%),
+    linear-gradient(180deg, #182d40 0%, #263f54 45%, #829baF 100%);
+  color: var(--cream);
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .14;
+  z-index: 10;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
+}
+
+header {
+  padding: 27px 7%;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #ffffff25;
+  position: relative;
+  z-index: 3;
+}
+
+.logo, .page-number {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #e8e3dc;
+}
+
+.page-number { color: #c1d0db; }
+
+.sky {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  color: #fff6e8;
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .2; transform: scale(.8); }
+  to { opacity: .95; transform: scale(1.2); }
+}
+
+.hero {
+  min-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  padding: 80px 20px;
+  z-index: 1;
+}
+
+.comet {
+  position: absolute;
+  top: 18%;
+  right: 18%;
+  width: 190px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #fff6e8);
+  transform: rotate(-35deg);
+  box-shadow: 0 0 15px #fff6e8;
+  animation: comet 5s ease-in-out infinite;
+}
+
+.comet::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 20px 7px #fff4db;
+}
+
+@keyframes comet {
+  0%, 65%, 100% { opacity: 0; transform: translate(30px,-30px) rotate(-35deg); }
+  75% { opacity: 1; }
+  90% { opacity: 0; transform: translate(-120px,120px) rotate(-35deg); }
+}
+
+.eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #d5c6b8;
+}
+
+h1 {
+  font-size: clamp(60px, 11vw, 130px);
+  font-weight: 400;
+  line-height: .85;
+  margin: 30px 0;
+  color: #f5eee5;
+  text-shadow: 0 0 35px #ffffff25;
+}
+
+h1 em { font-weight: 400; }
+
+.hero p {
+  font-size: 23px;
+  font-style: italic;
+  color: #d2dce2;
+  max-width: 600px;
+  line-height: 1.5;
+}
+
+.scroll {
+  position: absolute;
+  bottom: 35px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #d5c6b8;
+}
+
+/* TICKET */
+
+.ticket-section {
+  padding: 80px 20px 110px;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.ticket {
+  width: min(760px, 95%);
+  background: #f4f0e9;
+  color: var(--ink);
+  display: grid;
+  grid-template-columns: 1fr 190px;
+  box-shadow: 0 25px 70px #00000050;
+  transform: rotate(-1deg);
+  position: relative;
+}
+
+.ticket-main {
+  padding: 42px;
+  border-right: 2px dashed #829baF88;
+}
+
+.ticket-side {
+  padding: 35px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: #e5e8e4;
+}
+
+.ticket-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--red);
+}
+
+.ticket h2 {
+  font-size: 55px;
+  font-weight: 400;
+  color: var(--red);
+  margin: 20px 0 8px;
+}
+
+.ticket-sub {
+  font-size: 20px;
+  font-style: italic;
+  color: #526a7b;
+}
+
+.ticket-info {
+  display: flex;
+  gap: 35px;
+  margin-top: 35px;
+  flex-wrap: wrap;
+}
+
+.info-item small {
+  display: block;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #829baF;
+  margin-bottom: 6px;
+}
+
+.info-item strong {
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--red);
+}
+
+.ticket-side .seat {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--red);
+  line-height: 2;
+}
+
+.ticket-side .admit {
+  font-size: 36px;
+  font-style: italic;
+  color: var(--red);
+  margin: 25px 0;
+}
+
+.barcode {
+  width: 100px;
+  height: 45px;
+  background: repeating-linear-gradient(
+    90deg,
+    #263b4b 0px,
+    #263b4b 2px,
+    transparent 2px,
+    transparent 5px,
+    #263b4b 5px,
+    #263b4b 6px,
+    transparent 6px,
+    transparent 9px
+  );
+  opacity: .7;
+}
+
+/* MESSAGE */
+
+.message {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 90px 25px 120px;
+}
+
+.message .small {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #d5c6b8;
+}
+
+.message h2 {
+  font-size: clamp(45px, 8vw, 85px);
+  font-weight: 400;
+  line-height: 1.05;
+  max-width: 850px;
+  margin: 25px auto;
+  color: #f5eee5;
+}
+
+.message p {
+  font-size: 23px;
+  color: #d2dce2;
+  max-width: 650px;
+  margin: auto;
+  line-height: 1.6;
+}
+
+.handwritten {
+  font-family: 'Caveat', cursive;
+  font-size: 32px;
+  color: #e3c7b9;
+  margin-top: 30px;
+}
+
+.next {
+  display: inline-block;
+  text-decoration: none;
+  color: #f4f0ec;
+  border: 1px solid #e4d5c7;
+  padding: 17px 30px;
+  margin-top: 35px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+.next:hover {
+  background: #f4f0ec;
+  color: var(--red);
+  transform: translateY(-4px);
+}
+
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  padding: 25px 7%;
+  border-top: 1px solid #ffffff25;
+  position: relative;
+  z-index: 2;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #e8e3dc;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  border-bottom: 1px solid #ffffff66;
+  padding-bottom: 7px;
+}
+
+@media(max-width: 600px) {
+  .ticket {
+    grid-template-columns: 1fr;
+    transform: none;
+  }
+  .ticket-main {
+    border-right: none;
+    border-bottom: 2px dashed #829baF88;
+    padding: 30px;
+  }
+  .ticket-side { padding: 25px; }
+  .ticket h2 { font-size: 43px; }
+  .comet { right: 5%; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sky" id="sky"></div>
+
+<header>
+  <div class="logo">THE RED STRING</div>
+  <div class="page-number"> THE DATE</div>
+</header>
+
+<section class="hero">
+  <div class="comet"></div>
+
+  <div class="eyebrow">A LITTLE SURPRISE FOR YOU</div>
+
+  <h1>Meet me<br><em>under the stars.</em></h1>
+
+  <p>
+    Every story deserves a movie night.
+    And I have a feeling this one is going to be special.
+  </p>
+
+  <div class="scroll">YOUR INVITATION AWAITS </div>
+</section>
+
+<section class="ticket-section">
+
+  <article class="ticket">
+
+    <div class="ticket-main">
+      <div class="ticket-label">A VERY IMPORTANT INVITATION</div>
+
+      <h2>MOVIE : Your Name.</h2>
+
+      <div class="ticket-sub">
+        One movie. Two people. A little bit of magic.
+      </div>
+
+      <div class="ticket-info">
+
+        <div class="info-item">
+          <small>GUEST</small>
+          <strong>You & Me</strong>
+        </div>
+
+        <div class="info-item">
+          <small>Venue</small>
+          <strong>MEET</strong>
+        </div>
+
+        <div class="info-item">
+          <small>DATE & TIME</small>
+          <strong>Whenver you can do meet gng</strong>
+        </div>
+
+        <div class="info-item">
+          <small>DRESS CODE</small>
+          <strong>RED & BLUE</strong>
+        </div>
+
+      </div>
+    </div>
+
+    <aside class="ticket-side">
+      <div class="seat">THE RED STRING<br>PICTURE HOUSE</div>
+      <div class="admit">Admit<br>Two</div>
+      <div class="barcode"></div>
+      <div class="seat">NO. 000001</div>
+    </aside>
+
+  </article>
+
+</section>
+
+<section class="message">
+
+  <div class="small">A NOTE BEFORE THE CREDITS</div>
+
+  <h2>Somewhere between the stars and the screen...</h2>
+
+  <p>
+    I thought it would be lovely to make another memory with you.
+    So here's your invitation. You bring yourself,
+    I'll bring the excitement.
+  </p>
+
+  <div class="handwritten">
+    P.S. I hope you like the movie. ♡
+  </div>
+
+  <a href="page8.html" class="next">
+    ONE LAST LITTLE SURPRISE 
+  </a>
+
+</section>
+
+<nav class="navigation">
+  <a href="page6.html" class="nav-link">← THE QUESTION</a>
+  <a href="page8.html" class="nav-link">THE AFTERSTORY </a>
+</nav>
+
+<script>
+const sky = document.getElementById('sky');
+
+for (let i = 0; i < 110; i++) {
+  const star = document.createElement('span');
+  star.className = 'star';
+  star.textContent = Math.random() > .6 ? '✦' : '·';
+  star.style.left = Math.random() * 100 + '%';
+  star.style.top = Math.random() * 100 + '%';
+  star.style.fontSize = (7 + Math.random() * 15) + 'px';
+  star.style.animationDelay = Math.random() * 4 + 's';
+  sky.appendChild(star);
+}
+</script>
+
+</body>
+</html>

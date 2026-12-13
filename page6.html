@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One More Chapter? </title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono:wght@400;500&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue: #B7C9D6;
+  --blue-deep: #829BAF;
+  --red: #4e0000;
+  --cream: #F4F0EC;
+  --ink: #263B4B;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 45%, #e5edf1 0%, transparent 48%),
+    linear-gradient(145deg, #b7c9d6, #9fb5c5);
+  color: var(--ink);
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .16;
+  z-index: 10;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
+}
+
+header {
+  padding: 27px 7%;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #4e000022;
+  position: relative;
+  z-index: 3;
+}
+
+.logo, .page-number {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--red);
+}
+
+.page-number { color: #526a7b; }
+
+.scene {
+  min-height: 85vh;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 70px 20px;
+  overflow: hidden;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  color: #f8f4ec;
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .25; transform: scale(.8); }
+  to { opacity: .95; transform: scale(1.2); }
+}
+
+.orbit {
+  position: absolute;
+  width: min(680px, 90vw);
+  height: min(680px, 90vw);
+  border: 1px solid #4e000022;
+  border-radius: 50%;
+  animation: rotate 50s linear infinite;
+}
+
+.orbit::before, .orbit::after {
+  content: "";
+  position: absolute;
+  border: 1px solid #4e000018;
+  border-radius: 50%;
+}
+
+.orbit::before { inset: 35px; }
+.orbit::after { inset: 80px; }
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+.thread {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  pointer-events: none;
+}
+
+.thread path {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2;
+  opacity: .65;
+  stroke-dasharray: 8 7;
+  animation: threadMove 12s linear infinite;
+}
+
+@keyframes threadMove {
+  to { stroke-dashoffset: -150; }
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  width: min(700px, 100%);
+}
+
+.eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--red);
+}
+
+h1 {
+  font-size: clamp(55px, 9vw, 105px);
+  line-height: .95;
+  font-weight: 400;
+  color: var(--red);
+  margin: 28px 0;
+}
+
+h1 em { font-weight: 400; }
+
+.intro-text {
+  color: #526a7b;
+  font-size: 21px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.reveal-button {
+  border: 1px solid var(--red);
+  background: transparent;
+  color: var(--red);
+  padding: 17px 30px;
+  margin-top: 35px;
+  cursor: pointer;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 2px;
+  font-size: 10px;
+  transition: .3s;
+}
+
+.reveal-button:hover {
+  background: var(--red);
+  color: var(--cream);
+}
+
+.question {
+  display: none;
+  animation: appear 1s ease forwards;
+}
+
+.question.show { display: block; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.question h2 {
+  font-size: clamp(43px, 7vw, 78px);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--red);
+  margin: 20px 0;
+}
+
+.question p {
+  font-size: 22px;
+  color: #526a7b;
+  line-height: 1.6;
+}
+
+.choices {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.choice {
+  padding: 16px 35px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.yes {
+  background: var(--red);
+  color: var(--cream);
+  border: 1px solid var(--red);
+}
+
+.yes:hover {
+  background: #793333;
+  transform: translateY(-4px);
+}
+
+.later {
+  color: var(--red);
+  background: transparent;
+  border: 1px solid #4e000077;
+}
+
+.later:hover { background: #ffffff55; }
+
+.success {
+  display: none;
+  animation: appear 1s ease forwards;
+}
+
+.success.show { display: block; }
+
+.success h2 {
+  font-size: clamp(55px, 9vw, 100px);
+  color: var(--red);
+  font-weight: 400;
+  margin: 20px 0;
+}
+
+.success p {
+  font-size: 24px;
+  color: #526a7b;
+  line-height: 1.6;
+}
+
+.next {
+  display: inline-block;
+  margin-top: 30px;
+  text-decoration: none;
+  background: var(--red);
+  color: var(--cream);
+  padding: 17px 30px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+.next:hover {
+  background: #793333;
+  transform: translateY(-3px);
+}
+
+.handwritten {
+  font-family: 'Caveat', cursive;
+  color: var(--red);
+  font-size: 30px;
+  margin-top: 20px;
+}
+
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  padding: 25px 7%;
+  border-top: 1px solid #4e000022;
+  position: relative;
+  z-index: 3;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--red);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  border-bottom: 1px solid #4e000066;
+  padding-bottom: 7px;
+}
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  width: 8px;
+  height: 12px;
+  pointer-events: none;
+  z-index: 30;
+  animation: fall 3.5s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@media(max-width: 600px) {
+  .orbit { width: 95vw; height: 95vw; }
+  .choices { flex-direction: column; align-items: center; }
+  .choice { width: 210px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">THE RED STRING</div>
+  <div class="page-number"> THE QUESTION</div>
+</header>
+
+<main class="scene">
+
+  <div class="stars" id="stars"></div>
+  <div class="orbit"></div>
+
+  <svg class="thread" viewBox="0 0 1200 800" preserveAspectRatio="none">
+    <path d="M-50 620 C250 400 280 850 600 430 S900 100 1250 260"/>
+  </svg>
+
+  <div class="content">
+
+    <section id="opening">
+      <div class="eyebrow">THE LAST QUESTION</div>
+
+      <h1>One more<br><em>chapter?..together perhaps </em></h1>
+
+      <p class="intro-text">
+        We've made it through the memories, the little moments,
+        and all the things that brought us here.
+        <br><br>
+        There's just one page left to write.One chapter that won;t end.
+      </p>
+
+      <button class="reveal-button" onclick="revealQuestion()">
+        OPEN THE LAST PAGE 
+      </button>
+    </section>
+
+    <section class="question" id="question">
+      <div class="eyebrow">A QUESTION FROM ME TO YOU</div>
+
+      <h2>Will you be my person for another chapter? One that we make sure dosent end till the end of life..?</h2>
+
+      <p>
+        Not because a story has to be perfect.
+        But because I'd love to see what we can make of it,
+        together.
+      </p>
+
+      <div class="choices">
+        <button class="choice yes" onclick="sayYes()">
+          YES, OF COURSE ♡
+        </button>
+
+        <button class="choice later" onclick="sayLater()">
+          LET ME THINK
+        </button>
+      </div>
+
+      <div class="handwritten">take your time. there's no wrong answer.</div>
+    </section>
+
+    <section class="success" id="success">
+      <div class="eyebrow">A NEW CHAPTER BEGINS</div>
+
+      <h2>oemziiiiiiiiiiiiii ♡</h2>
+
+      <p>
+       SO THERE IS MORE
+      </p>
+
+      <div class="handwritten">I have one more surprise for you...(also txt me da answer coz i dont get noti of ur choice!</div>
+
+      <a href="page7.html" class="next">
+        YOUR NEXT LITTLE ADVENTURE 
+      </a>
+    </section>
+
+  </div>
+</main>
+
+<nav class="navigation">
+  <a href="page5.html" class="nav-link">← RED STRING THEORY</a>
+  <a href="page7.html" class="nav-link">MOVIE DATE →</a>
+</nav>
+
+<script>
+const stars = document.getElementById('stars');
+
+for (let i = 0; i < 75; i++) {
+  const star = document.createElement('span');
+  star.className = 'star';
+  star.textContent = Math.random() > .5 ? '✦' : '·';
+  star.style.left = Math.random() * 100 + '%';
+  star.style.top = Math.random() * 100 + '%';
+  star.style.fontSize = (8 + Math.random() * 13) + 'px';
+  star.style.animationDelay = Math.random() * 3 + 's';
+  stars.appendChild(star);
+}
+
+function revealQuestion() {
+  document.getElementById('opening').style.display = 'none';
+  document.getElementById('question').classList.add('show');
+}
+
+function sayLater() {
+  document.querySelector('.handwritten').textContent =
+    "Take all the time you need. ♡";
+}
+
+function sayYes() {
+  document.getElementById('question').style.display = 'none';
+  document.getElementById('success').classList.add('show');
+  makeConfetti();
+}
+
+function makeConfetti() {
+  const symbols = ['✦', '♡', '✧', '·'];
+
+  for (let i = 0; i < 65; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti';
+    piece.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    piece.style.left = Math.random() * 100 + 'vw';
+    piece.style.animationDelay = Math.random() * 2 + 's';
+    piece.style.color = Math.random() > .5 ? '#4e0000' : '#f4f0ec';
+    piece.style.fontSize = (12 + Math.random() * 18) + 'px';
+    document.body.appendChild(piece);
+
+    setTimeout(() => piece.remove(), 6000);
+  }
+}
+</script>
+
+</body>
+</html>
